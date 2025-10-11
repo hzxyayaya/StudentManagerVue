@@ -168,7 +168,10 @@
 
   "typescript.inlayHints.enumMemberValues.enabled": true,
   "typescript.preferences.preferTypeOnlyAutoImports": true,
-  "typescript.preferences.includePackageJsonAutoImports": "on",
+  "typescript.preferences.includePackageJsonAutoImports": "off",
+  "typescript.suggestionActions.enabled": true,
+  "typescript.validate.enable": true,
+  "problems.decorations.enabled": false,
 
   "eslint.validate": [
     "javascript",
