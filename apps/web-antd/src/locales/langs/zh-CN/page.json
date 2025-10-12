@@ -6,6 +6,9 @@
     "qrcodeLogin": "二维码登录",
     "register": "注册"
   },
+  "authentication": {
+    "registerSuccess": "注册成功"
+  },
   "dashboard": {
     "analytics": "分析页",
     "title": "概览",
@@ -13,6 +16,7 @@
   },
   "home": {
     "index": "主页",
+    "student": "学生管理",
     "title": "首页"
   }
 }

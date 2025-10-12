@@ -21,6 +21,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.home.index'),
         },
       },
+      {
+        name: 'Student',
+        path: '/home/student',
+        component: () => import('#/views/home/Student.vue'),
+        meta: {
+          icon: 'dashicons:admin-users',
+          title: $t('page.home.student'),
+        },
+      },
     ],
   },
 ];

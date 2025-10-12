@@ -10,7 +10,13 @@ import { resetAllStores, useAccessStore, useUserStore } from '@vben/stores';
 import { notification } from 'ant-design-vue';
 import { defineStore } from 'pinia';
 
-import { getAccessCodesApi, getUserInfoApi, loginApi, logoutApi } from '#/api';
+import {
+  getAccessCodesApi,
+  getUserInfoApi,
+  loginApi,
+  logoutApi,
+  registerApi,
+} from '#/api';
 import { $t } from '#/locales';
 
 export const useAuthStore = defineStore('auth', () => {
@@ -97,6 +103,29 @@ export const useAuthStore = defineStore('auth', () => {
     });
   }
 
+  async function authRegister(params: Recordable<any>) {
+    try {
+      const status = await registerApi(params);
+
+      if (status) {
+        notification.success({
+          description: '注册成功',
+          duration: 3,
+          message: '注册成功',
+        });
+        await router.push(LOGIN_PATH);
+      } else {
+        notification.error({
+          description: '注册失败',
+          duration: 3,
+          message: '注册失败',
+        });
+      }
+      return status;
+    } catch {
+      // 不做任何处理
+    }
+  }
   async function fetchUserInfo() {
     let userInfo: null | UserInfo = null;
     userInfo = await getUserInfoApi();
@@ -111,6 +140,7 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     $reset,
     authLogin,
+    authRegister,
     fetchUserInfo,
     loginLoading,
     logout,

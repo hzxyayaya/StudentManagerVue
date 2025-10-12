@@ -16,6 +16,9 @@ export namespace AuthApi {
     data: string;
     status: number;
   }
+  export interface RegisterResult {
+    status: boolean;
+  }
 }
 
 /**
@@ -23,6 +26,12 @@ export namespace AuthApi {
  */
 export async function loginApi(data: AuthApi.LoginParams) {
   return requestClient.post<AuthApi.LoginResult>('/auth/login', data);
+}
+/**
+ * 注册
+ */
+export async function registerApi(data: AuthApi.LoginParams) {
+  return requestClient.post<AuthApi.RegisterResult>('/auth/register', data);
 }
 
 /**
