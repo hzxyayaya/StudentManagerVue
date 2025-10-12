@@ -15,10 +15,6 @@ const authStore = useAuthStore();
 
 const MOCK_USER_OPTIONS: BasicOption[] = [
   {
-    label: 'Super',
-    value: 'vben',
-  },
-  {
     label: 'Admin',
     value: 'admin',
   },
@@ -41,8 +37,7 @@ const formSchema = computed((): VbenFormSchema[] => {
       rules: z
         .string()
         .min(1, { message: $t('authentication.selectAccount') })
-        .optional()
-        .default('vben'),
+        .optional(),
     },
     {
       component: 'VbenInput',
@@ -57,7 +52,7 @@ const formSchema = computed((): VbenFormSchema[] => {
             );
             if (findUser) {
               form.setValues({
-                password: '123456',
+                password: '',
                 username: findUser.value,
               });
             }
@@ -91,6 +86,10 @@ const formSchema = computed((): VbenFormSchema[] => {
 
 <template>
   <AuthenticationLogin
+    :show-third-party-login="false"
+    :show-qrcode-login="false"
+    :show-code-login="false"
+    :show-forget-password="false"
     :form-schema="formSchema"
     :loading="authStore.loginLoading"
     @submit="authStore.authLogin"

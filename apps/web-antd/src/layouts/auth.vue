@@ -6,12 +6,19 @@ import { preferences } from '@vben/preferences';
 
 import { $t } from '#/locales';
 
-const appName = computed(() => preferences.app.name);
+const appName = computed(() => '学生管理系统' /* preferences.app.name */);
 const logo = computed(() => preferences.logo.source);
 </script>
 
 <template>
   <AuthPageLayout
+    :copyright="false"
+    :toolbar="true"
+    :click-logo="
+      () => {
+        console.log('click logo');
+      }
+    "
     :app-name="appName"
     :logo="logo"
     :page-description="$t('authentication.pageDesc')"
