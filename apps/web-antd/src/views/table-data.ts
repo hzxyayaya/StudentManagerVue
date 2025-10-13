@@ -1,3 +1,5 @@
+import { requestClient } from '#/api/request';
+
 interface TableRowData {
   address: string;
   age: number;
@@ -6,7 +8,6 @@ interface TableRowData {
   nickname: string;
   role: string;
 }
-
 const roles = ['User', 'Admin', 'Manager', 'Guest'];
 
 export const MOCK_TABLE_DATA: TableRowData[] = (() => {
@@ -382,3 +383,31 @@ export const MOCK_API_DATA = [
     weight: 9.430_690_557_758_114,
   },
 ];
+interface StudentList {
+  id: number;
+  stuName: string;
+  stuPwd: string;
+  stuAge: number;
+  stuEmail: string;
+  stuPhone: string;
+  createTime: string;
+  updateTime: string;
+}
+
+export async function getStudentList() {
+  return requestClient.get<StudentList[]>('/student/getAll');
+}
+
+export const MOCK_STUDENT_DATA = Array.from({ length: 30 }, (_, index) => {
+  const id = index + 1;
+  return {
+    id,
+    stuName: `学生${id}`,
+    stuPwd: `password${id}`,
+    stuAge: 18 + (id % 5),
+    stuEmail: `student${id}@example.com`,
+    stuPhone: `1380000${String(id).padStart(4, '0')}`,
+    createTime: new Date().toISOString(),
+    updateTime: new Date().toISOString(),
+  };
+});
