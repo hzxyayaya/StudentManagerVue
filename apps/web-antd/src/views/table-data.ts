@@ -1,5 +1,3 @@
-import { requestClient } from '#/api/request';
-
 interface TableRowData {
   address: string;
   age: number;
@@ -383,20 +381,6 @@ export const MOCK_API_DATA = [
     weight: 9.430_690_557_758_114,
   },
 ];
-interface StudentList {
-  id: number;
-  stuName: string;
-  stuPwd: string;
-  stuAge: number;
-  stuEmail: string;
-  stuPhone: string;
-  createTime: string;
-  updateTime: string;
-}
-
-export async function getStudentList() {
-  return requestClient.get<StudentList[]>('/student/getAll');
-}
 
 export const MOCK_STUDENT_DATA = Array.from({ length: 30 }, (_, index) => {
   const id = index + 1;

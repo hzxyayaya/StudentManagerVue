@@ -10,17 +10,17 @@ const routes: RouteRecordRaw[] = [
     },
     name: 'Home',
     path: '/home',
-    redirect: '/home/index',
+    redirect: '/home/student',
     children: [
-      {
-        name: 'HomeIndex',
-        path: '/home/index',
-        component: () => import('#/views/home/index.vue'),
-        meta: {
-          icon: 'dashicons:admin-home',
-          title: $t('page.home.index'),
-        },
-      },
+      // {
+      //   name: 'HomeIndex',
+      //   path: '/home/index',
+      //   component: () => import('#/views/home/index.vue'),
+      //   meta: {
+      //     icon: 'dashicons:admin-home',
+      //     title: $t('page.home.index'),
+      //   },
+      // },
       {
         name: 'Student',
         path: '/home/student',

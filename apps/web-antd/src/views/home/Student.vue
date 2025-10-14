@@ -1,5 +1,3 @@
-<!-- eslint-disable no-console -->
-
 <script lang="ts" setup>
 import type { VbenFormProps } from '@vben/common-ui';
 
@@ -51,6 +49,7 @@ const gridOptions: VxeGridProps<StudentRowType> = {
     highlight: true,
     labelField: 'name',
   },
+  stripe: true,
   columns: [
     { title: '序号', type: 'seq', width: 50 },
     { field: 'stuName', title: '学生姓名', width: 100 },
@@ -62,13 +61,11 @@ const gridOptions: VxeGridProps<StudentRowType> = {
       field: 'createTime',
       formatter: 'formatDateTime',
       title: '创建时间',
-      width: 160,
     },
     {
       field: 'updateTime',
       formatter: 'formatDateTime',
       title: '更新时间',
-      width: 160,
     },
     {
       cellRender: {
@@ -76,10 +73,8 @@ const gridOptions: VxeGridProps<StudentRowType> = {
         props: { text: ['编辑', '删除'], actions: ['edit', 'delete'] },
       },
       field: 'action',
-      fixed: 'right',
       slots: { default: 'action' },
       title: '操作',
-      width: 150,
     },
   ],
   keepSource: true,
@@ -105,13 +100,13 @@ const gridOptions: VxeGridProps<StudentRowType> = {
   },
   proxyConfig: {
     ajax: {
-      query: async ({ page, form }) => {
+      query: async ({ page }, formValues) => {
         // form 包含查询表单的数据
         return await getStudentListApi({
           page: page.currentPage,
           pageSize: page.pageSize,
           // 传递查询参数
-          form,
+          ...formValues,
         });
       },
     },
@@ -120,14 +115,7 @@ const gridOptions: VxeGridProps<StudentRowType> = {
 
 const [Grid, gridApi] = useVbenVxeGrid({ formOptions, gridOptions });
 
-// 手动查询函数
-const handleSearch = (searchParams: Record<string, any>) => {
-  // 使用查询参数重新加载数据
-  gridApi.query(searchParams);
-};
-
 const editRow = (row: StudentRowType) => {
-  console.log('id:', row.stuId);
   modalApi
     .setData({
       content: row,
@@ -142,7 +130,6 @@ const confirmDelete = (id: number) => {
   });
 };
 const deleteRow = (id: number) => {
-  console.log('id:', id);
   deleteStudentApi(id).then(() => {
     gridApi.reload();
     message.success('删除成功');
@@ -191,11 +178,6 @@ const [Modal, modalApi] = useVbenModal({
       <template #toolbar-tools>
         <!-- Add toolbar tools content here if needed -->
         <Button type="primary" @click="addStudent"> 添加 </Button>
-      </template>
-
-      <!-- 查询表单的操作按钮 -->
-      <template #form-action="{ form }">
-        <Button type="primary" @click="handleSearch(form)"> 查询 </Button>
       </template>
     </Grid>
     <Modal />

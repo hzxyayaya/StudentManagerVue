@@ -32,7 +32,7 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
       data.value = modalApi.getData<Record<string, any>>();
-      message.info(data.value.type === 'add' ? '新增学生' : '编辑学生');
+      // message.info(data.value.type === 'add' ? '新增学生' : '编辑学生');
       // 延迟设置表单值，确保表单已经渲染完成
       setTimeout(() => {
         if (data.value && formApi) {

@@ -1,13 +1,13 @@
-import { getStudentList, MOCK_STUDENT_DATA } from './table-data';
+import { getStudentByName, getStudentList } from '#/api/student';
+
+import { MOCK_STUDENT_DATA } from './table-data';
 
 export namespace DemoTableApi {
   export interface PageFetchParams {
     [key: string]: any;
     page: number;
     pageSize: number;
-    form: {
-      [key: string]: any;
-    };
+    stuName?: string;
   }
 }
 
@@ -45,8 +45,11 @@ async function getExampleTableApi(params: DemoTableApi.PageFetchParams) {
 async function getStudentListApi(params: DemoTableApi.PageFetchParams) {
   return new Promise((resolve) => {
     sleep(1000).then(async () => {
-      const { page, pageSize, form } = params;
-      const studentList = await getStudentList();
+      const { page, pageSize, stuName } = params;
+      let studentList = [];
+      studentList = await (stuName
+        ? getStudentByName(stuName)
+        : getStudentList());
       const items = studentList.slice((page - 1) * pageSize, page * pageSize);
       resolve({
         total: studentList.length,
