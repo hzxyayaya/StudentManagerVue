@@ -9,9 +9,11 @@ import { defineOverridesPreferences } from '@vben/preferences';
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
+    // 使用前端权限模式，根据路由 meta.roles 过滤
+    accessMode: 'frontend',
+    defaultHomePath: '/home', // 自定义默认主页路径
     locale: 'zh-CN',
     name: import.meta.env.VITE_APP_TITLE,
-    defaultHomePath: '/home', // 自定义默认主页路径
   },
   widget: {
     languageToggle: false,

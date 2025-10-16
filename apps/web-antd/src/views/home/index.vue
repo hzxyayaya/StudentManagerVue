@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router';
 
 import { MdiKeyboardEsc } from '@vben/icons';
+import { useUserStore } from '@vben/stores';
 
 import { Button, Card, Space } from 'ant-design-vue';
 // 跳转路由
@@ -12,6 +13,8 @@ const changeRoute = () => {
     path: '/demos/ant-design',
   });
 };
+// eslint-disable-next-line no-console
+console.log('后端返回:', useUserStore().userInfo?.roles);
 </script>
 
 <template>
