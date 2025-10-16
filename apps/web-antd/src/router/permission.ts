@@ -21,17 +21,17 @@ export function filterRoutesByRole(
 
     // 判断是否有权限访问
     const hasPermission =
-      !routeRoles || // 没有角色限制，所有人可访问
-      routeRoles.length === 0 || // 空数组，所有人可访问
+      !routeRoles || // 没有角色限制,所有人可访问
+      routeRoles.length === 0 || // 空数组,所有人可访问
       routeRoles.some((role) => userRoles.includes(role)); // 有交集
 
     if (hasPermission) {
-      // 如果有子路由，递归过滤
+      // 如果有子路由,递归过滤
       if (tempRoute.children && tempRoute.children.length > 0) {
         tempRoute.children = filterRoutesByRole(tempRoute.children, userRoles);
       }
 
-      // 只有当有权限且（没有子路由或有可访问的子路由）时才添加
+      // 只有当有权限且(没有子路由或有可访问的子路由)时才添加
       if (!tempRoute.children || tempRoute.children.length > 0) {
         result.push(tempRoute);
       }
@@ -53,7 +53,7 @@ export function hasRoutePermission(
 ): boolean {
   const routeRoles = route.meta?.roles as string[] | undefined;
 
-  // 没有角色限制或空数组，表示所有人可访问
+  // 没有角色限制或空数组,表示所有人可访问
   if (!routeRoles || routeRoles.length === 0) {
     return true;
   }
