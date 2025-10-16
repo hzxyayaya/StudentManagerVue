@@ -8,7 +8,7 @@ import { startProgress, stopProgress } from '@vben/utils';
 import { accessRoutes, coreRouteNames } from '#/router/routes';
 import { useAuthStore } from '#/store';
 
-import { filterRoutesByRole } from './permission';
+import { generateAccess } from './access';
 
 /**
  * 通用守卫配置
@@ -85,25 +85,8 @@ function setupAccessGuard(router: Router) {
       return to;
     }
 
-    // 🔥 检查当前路由是否有权限访问
+    // 是否已经生成过动态路由
     if (accessStore.isAccessChecked) {
-      const currentUserRoles = userStore.userInfo?.roles ?? [];
-      const toRoute = to.matched[to.matched.length - 1];
-
-      if (toRoute && toRoute.meta?.roles) {
-        const routeRoles = toRoute.meta.roles as string[];
-        const hasPermission = routeRoles.some((role) =>
-          currentUserRoles.includes(role),
-        );
-
-        if (!hasPermission) {
-          // 无权限，跳转到首页或 403
-          return (
-            userStore.userInfo?.homePath || preferences.app.defaultHomePath
-          );
-        }
-      }
-
       return true;
     }
 
@@ -112,28 +95,18 @@ function setupAccessGuard(router: Router) {
     const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
     const userRoles = userInfo.roles ?? [];
 
-    // 🔥 使用自定义权限过滤函数
-    // console.log('🔐 开始权限过滤:', { userRoles, totalRoutes: accessRoutes.length });
-
-    // 过滤路由
-    const filteredRoutes = filterRoutesByRole(accessRoutes, userRoles);
-
-    // console.log('✅ 过滤后的路由:', {
-    //   filteredCount: filteredRoutes.length,
-    //   routes: filteredRoutes.map((r) => ({ name: r.name, path: r.path })),
-    // });
-
-    // 动态添加路由
-    filteredRoutes.forEach((route) => {
-      router.addRoute(route);
+    // 生成菜单和路由
+    const { accessibleMenus, accessibleRoutes } = await generateAccess({
+      roles: userRoles,
+      router,
+      // 则会在菜单中显示，但是访问会被重定向到403
+      routes: accessRoutes,
     });
 
-    // 保存路由信息（菜单也使用过滤后的路由）
-    accessStore.setAccessRoutes(filteredRoutes);
-    // 菜单使用相同的过滤后路由（类型转换）
-    accessStore.setAccessMenus(filteredRoutes as any);
+    // 保存菜单信息和路由信息
+    accessStore.setAccessMenus(accessibleMenus);
+    accessStore.setAccessRoutes(accessibleRoutes);
     accessStore.setIsAccessChecked(true);
-
     const redirectPath = (from.query.redirect ??
       (to.path === preferences.app.defaultHomePath
         ? userInfo.homePath || preferences.app.defaultHomePath
