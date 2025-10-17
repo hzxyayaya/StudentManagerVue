@@ -24,8 +24,8 @@ export async function addCourseApi(data: CourseRowType) {
   return requestClient.post('/course/add', data);
 }
 
-export async function getStudentByName(name: string) {
-  return requestClient.get<CourseRowType[]>('/student/getByName', {
+export async function getCourseByName(name: string) {
+  return requestClient.get<CourseRowType[]>('/course/getByName', {
     params: { name },
   });
 }

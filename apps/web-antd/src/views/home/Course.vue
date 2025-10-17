@@ -8,7 +8,7 @@ import { confirm, useVbenModal } from '@vben/common-ui';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { deleteStudentApi } from '#/api/student';
+import { deleteCourseApi } from '#/api/course';
 
 import ExtraModal from './CourseSubmit.vue';
 import { getCourseListApi } from './mock-data';
@@ -18,21 +18,13 @@ interface CourseRowType {
   courseId: string;
   courseName: string;
   preCourseId?: string;
-  credits: number;
+  credit: number;
 }
 
 const formOptions: VbenFormProps = {
   // 默认展开
   collapsed: false,
   schema: [
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入课程编号',
-      },
-      fieldName: 'courseId',
-      label: '课程编号',
-    },
     {
       component: 'Input',
       componentProps: {
@@ -61,7 +53,7 @@ const gridOptions: VxeGridProps<CourseRowType> = {
     { field: 'courseId', title: '课程号' },
     { field: 'courseName', title: '课程名' },
     { field: 'preCourseId', title: '先修课号' },
-    { field: 'credits', title: '课程学分' },
+    { field: 'credit', title: '课程学分' },
 
     {
       cellRender: {
@@ -126,7 +118,7 @@ const confirmDelete = (id: number) => {
   });
 };
 const deleteRow = (id: number) => {
-  deleteStudentApi(id).then(() => {
+  deleteCourseApi(id).then(() => {
     gridApi.reload();
     message.success('删除成功');
   });

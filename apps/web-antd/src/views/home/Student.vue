@@ -10,18 +10,18 @@ import { Button, message } from 'ant-design-vue';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { deleteStudentApi } from '#/api/student';
 
-import { getStudentListApi } from '../mock-api';
+import { getStudentListApi } from './mock-student-data';
 import ExtraModal from './StudentSubmit.vue';
 
 interface StudentRowType {
-  stuId: number;
+  id: number;
+  stuId: string;
   stuName: string;
   stuPwd: string;
-  stuAge: number;
-  stuEmail: string;
-  stuPhone: string;
-  createTime: string;
-  updateTime: string;
+  gender: string;
+  phone: string;
+  birthDate: Date;
+  major: string;
 }
 const formOptions: VbenFormProps = {
   // 默认展开
@@ -52,21 +52,13 @@ const gridOptions: VxeGridProps<StudentRowType> = {
   stripe: true,
   columns: [
     { title: '序号', type: 'seq', width: 50 },
+    { field: 'stuId', title: '学号' },
     { field: 'stuName', title: '学生姓名', width: 100 },
     { field: 'stuPwd', title: '密码', width: 100 },
-    { field: 'stuAge', title: '年龄', width: 50 },
-    { field: 'stuEmail', title: '学生邮箱', width: 160 },
-    { field: 'stuPhone', title: '学生电话', width: 100 },
-    {
-      field: 'createTime',
-      formatter: 'formatDateTime',
-      title: '创建时间',
-    },
-    {
-      field: 'updateTime',
-      formatter: 'formatDateTime',
-      title: '更新时间',
-    },
+    { field: 'gender', title: '性别', width: 50 },
+    { field: 'phone', title: '学生电话' },
+    { field: 'birthDate', title: '出生日期' },
+    { field: 'major', title: '专业' },
     {
       cellRender: {
         name: 'CellLink',
@@ -170,7 +162,7 @@ const [Modal, modalApi] = useVbenModal({
         <Button type="link" @click="editRow(row)" style="margin-right: 8px">
           编辑
         </Button>
-        <Button type="link" danger @click="confirmDelete(row.stuId)">
+        <Button type="link" danger @click="confirmDelete(row.id)">
           删除
         </Button>
       </template>

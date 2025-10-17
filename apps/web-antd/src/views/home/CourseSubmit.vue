@@ -41,7 +41,7 @@ const [Modal, modalApi] = useVbenModal({
             courseId: data.value.content.courseId || '',
             courseName: data.value.content.courseName || '',
             preCourseId: data.value.content.preCourseId || '',
-            credits: data.value.content.credits || 0,
+            credit: data.value.content.credit || 0,
           });
         }
       }, 100);
@@ -127,7 +127,7 @@ const [BaseForm, formApi] = useVbenForm({
         placeholder: '请输入学分',
       },
       // 字段名
-      fieldName: 'credits',
+      fieldName: 'credit',
       // 界面显示的label
       label: '学分',
     },

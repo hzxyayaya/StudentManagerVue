@@ -1,3 +1,9 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+
+import { ref } from 'vue';
+
+import { fetchCourseList, getCourseByName } from '#/api/course';
+
 // 课程模拟数据
 export const mockCourses = [
   {
@@ -265,39 +271,62 @@ export const mockGrades = [
 ];
 
 // 模拟课程列表API
+// export async function getCourseListApi(params: {
+//   courseName?: string;
+//   page: number;
+//   pageSize: number;
+// }) {
+//   await new Promise((resolve) => setTimeout(resolve, 300)); // 模拟网络延迟
+
+//   let filteredData = [...mockCourses];
+
+//   // 过滤课程编号
+//   if (params.courseId) {
+//     filteredData = filteredData.filter((item) =>
+//       item.courseId.toLowerCase().includes(params.courseId!.toLowerCase()),
+//     );
+//   }
+
+//   // 过滤课程名
+//   if (params.courseName) {
+//     filteredData = filteredData.filter((item) =>
+//       item.courseName.includes(params.courseName!),
+//     );
+//   }
+
+//   // 分页
+//   const start = (params.page - 1) * params.pageSize;
+//   const end = start + params.pageSize;
+//   const pageData = filteredData.slice(start, end);
+
+//   return {
+//     page: params.page,
+//     pageSize: params.pageSize,
+//     total: filteredData.length,
+//     items: pageData,
+//   };
+// }
+
 export async function getCourseListApi(params: {
-  courseId?: string;
   courseName?: string;
   page: number;
   pageSize: number;
 }) {
-  await new Promise((resolve) => setTimeout(resolve, 300)); // 模拟网络延迟
-
-  let filteredData = [...mockCourses];
-
-  // 过滤课程编号
-  if (params.courseId) {
-    filteredData = filteredData.filter((item) =>
-      item.courseId.toLowerCase().includes(params.courseId!.toLowerCase()),
-    );
-  }
-
   // 过滤课程名
-  if (params.courseName) {
-    filteredData = filteredData.filter((item) =>
-      item.courseName.includes(params.courseName!),
-    );
-  }
+  const courseList = ref();
+  courseList.value = await (params.courseName
+    ? getCourseByName(params.courseName)
+    : fetchCourseList());
 
   // 分页
   const start = (params.page - 1) * params.pageSize;
   const end = start + params.pageSize;
-  const pageData = filteredData.slice(start, end);
+  const pageData = courseList.value.slice(start, end);
 
   return {
     page: params.page,
     pageSize: params.pageSize,
-    total: filteredData.length,
+    total: courseList.value.length,
     items: pageData,
   };
 }

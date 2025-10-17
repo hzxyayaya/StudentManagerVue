@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { addStudentParams, updateStudentParams } from '#/api/student';
+import type { Student } from '#/api/student';
 
 import { ref } from 'vue';
 
@@ -37,12 +37,14 @@ const [Modal, modalApi] = useVbenModal({
       setTimeout(() => {
         if (data.value && formApi) {
           formApi.setValues({
+            id: data.value.content.id || '',
             stuId: data.value.content.stuId || '', // 设置ID
             stuName: data.value.content.stuName || '',
             stuPwd: data.value.content.stuPwd || '',
-            stuAge: data.value.content.stuAge || 18,
-            stuEmail: data.value.content.stuEmail || '',
-            stuPhone: data.value.content.stuPhone || '',
+            gender: data.value.content.gender || '',
+            phone: data.value.content.phone || '',
+            birthDate: data.value.content.birthDate || '',
+            major: data.value.content.major || '',
           });
         }
       }, 100);
@@ -76,13 +78,21 @@ const [BaseForm, formApi] = useVbenForm({
   layout: 'horizontal',
   schema: [
     {
-      // 隐藏的ID字段
       component: 'Input',
       componentProps: {
         type: 'hidden',
       },
-      fieldName: 'stuId',
+      fieldName: 'id',
       label: '',
+    },
+    {
+      // 隐藏的ID字段
+      component: 'Input',
+      componentProps: {
+        placeholder: '请输入学号',
+      },
+      fieldName: 'stuId',
+      label: '学号',
     },
     {
       // 组件需要在 #/adapter.ts内注册，并加上类型
@@ -105,28 +115,40 @@ const [BaseForm, formApi] = useVbenForm({
       label: '密码',
     },
     {
-      component: 'InputNumber',
+      component: 'Select',
       componentProps: {
-        placeholder: '请输入年龄',
+        placeholder: '请输入性别',
+        options: [
+          { label: '男', value: '男' },
+          { label: '女', value: '女' },
+        ],
       },
-      fieldName: 'stuAge',
-      label: '年龄',
-    },
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入邮箱',
-      },
-      fieldName: 'stuEmail',
-      label: '邮箱',
+      fieldName: 'gender',
+      label: '性别',
     },
     {
       component: 'Input',
       componentProps: {
         placeholder: '请输入电话',
       },
-      fieldName: 'stuPhone',
+      fieldName: 'phone',
       label: '电话',
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: '请输入出生日期',
+      },
+      fieldName: 'birthDate',
+      label: '出生日期',
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: '请输入专业',
+      },
+      fieldName: 'major',
+      label: '专业',
     },
   ],
   // wrapperClass: 'grid-cols-1',
@@ -139,7 +161,7 @@ async function onSubmit(values: Record<string, any>) {
     // 这里可以调用新增API，例如：
     // await addStudentApi(values as addStudentParams);
     // 然后关闭Modal并通知父组件刷新数据
-    await addStudentApi(values as addStudentParams);
+    await addStudentApi(values as Student);
     modalApi.close();
     modalApi.setData({ refresh: true });
     message.success('学生新增成功');
@@ -149,7 +171,7 @@ async function onSubmit(values: Record<string, any>) {
       console.log('提交的数据:', values); // 调试用，查看数据
 
       // 提交到API
-      await updateStudentApi(values as updateStudentParams);
+      await updateStudentApi(values as Student);
 
       message.success('学生信息更新成功');
 

@@ -1,7 +1,9 @@
+import { getStudentList } from '#/api/student';
+
 // 学生信息模拟数据
 export const mockStudentData = [
   {
-    stuId: 1,
+    stuId: '2021001001',
     stuName: '张三',
     stuPwd: '123456',
     gender: '男',
@@ -10,7 +12,7 @@ export const mockStudentData = [
     major: '计算机科学与技术',
   },
   {
-    stuId: 2,
+    stuId: '2021001001',
     stuName: '李四',
     stuPwd: '123456',
     gender: '男',
@@ -19,7 +21,7 @@ export const mockStudentData = [
     major: '软件工程',
   },
   {
-    stuId: 3,
+    stuId: '2021001001',
     stuName: '王五',
     stuPwd: '123456',
     gender: '男',
@@ -28,7 +30,7 @@ export const mockStudentData = [
     major: '信息安全',
   },
   {
-    stuId: 4,
+    stuId: '2021001001',
     stuName: '赵六',
     stuPwd: '123456',
     gender: '女',
@@ -37,7 +39,7 @@ export const mockStudentData = [
     major: '数据科学与大数据技术',
   },
   {
-    stuId: 5,
+    stuId: '2021001001',
     stuName: '钱七',
     stuPwd: '123456',
     gender: '男',
@@ -188,26 +190,20 @@ export async function getStudentListApi(params: {
   pageSize: number;
   stuName?: string;
 }) {
-  await new Promise((resolve) => setTimeout(resolve, 300)); // 模拟网络延迟
-
-  let filteredData = [...mockStudentData];
-
-  // 按姓名过滤
-  if (params.stuName) {
-    filteredData = filteredData.filter((item) =>
-      item.stuName.includes(params.stuName!),
-    );
-  }
-
+  const studentList = params.stuName
+    ? mockStudentData.filter((item) =>
+        item.stuName.includes(params.stuName as string),
+      )
+    : await getStudentList();
   // 分页
   const start = (params.page - 1) * params.pageSize;
   const end = start + params.pageSize;
-  const pageData = filteredData.slice(start, end);
+  const pageData = studentList.slice(start, end);
 
   return {
     page: params.page,
     pageSize: params.pageSize,
-    total: filteredData.length,
+    total: studentList.length,
     items: pageData,
   };
 }

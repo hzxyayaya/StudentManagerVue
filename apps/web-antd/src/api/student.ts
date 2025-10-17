@@ -2,23 +2,15 @@ import type { Recordable } from '@vben/types';
 
 import { requestClient } from '#/api/request';
 
-export interface updateStudentParams extends Record<string, any> {
-  stuId: number;
-  stuName: string;
-  stuPwd: string;
-  stuAge: number;
-  stuEmail: string;
-  stuPhone: string;
-}
-interface Student {
+export interface Student {
   id: number;
+  stuId: string;
   stuName: string;
   stuPwd: string;
-  stuAge: number;
-  stuEmail: string;
-  stuPhone: string;
-  createTime: string;
-  updateTime: string;
+  gender: string;
+  phone: string;
+  birthDate: Date;
+  major: string;
 }
 
 interface registerStudentParams extends Recordable<any> {
@@ -29,15 +21,7 @@ interface registerStudentParams extends Recordable<any> {
   stuPhone: string;
   birthDate: Date;
 }
-
-export interface addStudentParams extends Record<string, any> {
-  stuName: string;
-  stuPwd: string;
-  stuAge: number;
-  stuEmail: string;
-  stuPhone: string;
-}
-export async function updateStudentApi(data: updateStudentParams) {
+export async function updateStudentApi(data: Student) {
   return requestClient.put('/student/update', data);
 }
 
@@ -45,7 +29,7 @@ export async function deleteStudentApi(id: number) {
   return requestClient.delete(`/student/delete/${id}`);
 }
 
-export async function addStudentApi(data: addStudentParams) {
+export async function addStudentApi(data: Student) {
   return requestClient.post('/student/add', data);
 }
 

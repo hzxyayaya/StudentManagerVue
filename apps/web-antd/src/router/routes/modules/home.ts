@@ -26,17 +26,6 @@ const routes: RouteRecordRaw[] = [
         path: '/home/index',
       },
       {
-        component: () => import('#/views/home/Student.vue'),
-        meta: {
-          icon: 'dashicons:admin-users',
-          // 只有管理员和教师可以访问
-          roles: [RoleEnum.SUPER_ADMIN, RoleEnum.ADMIN, RoleEnum.TEACHER],
-          title: $t('page.home.student'),
-        },
-        name: 'StudentManage',
-        path: '/home/student',
-      },
-      {
         component: () => import('#/views/home/Course.vue'),
         meta: {
           icon: 'mdi:book-open-page-variant',
@@ -60,15 +49,15 @@ const routes: RouteRecordRaw[] = [
       },
       // 学生只能查看（只读）
       {
-        component: () => import('#/views/home/StudentView.vue'),
+        component: () => import('#/views/home/Student.vue'),
         meta: {
           icon: 'dashicons:admin-users',
           // 只有学生角色可以访问
           roles: [RoleEnum.STUDENT, RoleEnum.ADMIN],
-          title: '学生信息查看',
+          title: '学生管理',
         },
         name: 'StudentView',
-        path: '/home/student-view',
+        path: '/home/student',
       },
     ],
   },
