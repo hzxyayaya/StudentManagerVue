@@ -2,10 +2,9 @@
 import type { VbenFormSchema } from '@vben/common-ui';
 import type { Recordable } from '@vben/types';
 
-import { computed, h, ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import { AuthenticationRegister, z } from '@vben/common-ui';
-import { $t } from '@vben/locales';
 
 import { useAuthStore } from '#/store';
 
@@ -19,67 +18,63 @@ const formSchema = computed((): VbenFormSchema[] => {
     {
       component: 'VbenInput',
       componentProps: {
-        placeholder: $t('authentication.usernameTip'),
+        placeholder: '请输入用户名',
       },
-      fieldName: 'username',
-      label: $t('authentication.username'),
-      rules: z.string().min(1, { message: $t('authentication.usernameTip') }),
+      fieldName: 'stuName',
+      label: '用户名',
+      rules: z.string().min(1, { message: '请输入用户名' }),
+    },
+    {
+      component: 'VbenInput',
+      componentProps: {
+        placeholder: '请输入学号',
+      },
+      fieldName: 'stuId',
+      label: '学号',
+      rules: z.string().min(1, { message: '请输入学号' }),
     },
     {
       component: 'VbenInputPassword',
       componentProps: {
-        passwordStrength: true,
-        placeholder: $t('authentication.password'),
+        placeholder: '请输入密码',
       },
-      fieldName: 'password',
-      label: $t('authentication.password'),
-      renderComponentContent() {
-        return {
-          strengthText: () => $t('authentication.passwordStrength'),
-        };
-      },
-      rules: z.string().min(1, { message: $t('authentication.passwordTip') }),
+      fieldName: 'stuPwd',
+      label: '密码',
+      rules: z.string().min(1, { message: '请输入密码' }),
     },
     {
-      component: 'VbenInputPassword',
+      component: 'VbenSelect',
       componentProps: {
-        placeholder: $t('authentication.confirmPassword'),
+        placeholder: '请选择性别',
+        options: [
+          { label: '男', value: '男' },
+          { label: '女', value: '女' },
+        ],
       },
-      dependencies: {
-        rules(values) {
-          const { password } = values;
-          return z
-            .string({ required_error: $t('authentication.passwordTip') })
-            .min(1, { message: $t('authentication.passwordTip') })
-            .refine((value) => value === password, {
-              message: $t('authentication.confirmPasswordTip'),
-            });
-        },
-        triggerFields: ['password'],
-      },
-      fieldName: 'confirmPassword',
-      label: $t('authentication.confirmPassword'),
+      fieldName: 'gender',
+      label: '性别',
+      rules: z.string().min(1, { message: '请选择性别' }),
     },
     {
-      component: 'VbenCheckbox',
-      fieldName: 'agreePolicy',
-      renderComponentContent: () => ({
-        default: () =>
-          h('span', [
-            $t('authentication.agree'),
-            h(
-              'a',
-              {
-                class: 'vben-link ml-1 ',
-                href: '',
-              },
-              `${$t('authentication.privacyPolicy')} & ${$t('authentication.terms')}`,
-            ),
-          ]),
-      }),
-      rules: z.boolean().refine((value) => !!value, {
-        message: $t('authentication.agreeTip'),
-      }),
+      component: 'VbenInput',
+      componentProps: {
+        placeholder: '请输入电话',
+      },
+      fieldName: 'phone',
+      label: '电话',
+      rules: z.string().min(1, { message: '请输入电话号码' }),
+    },
+    {
+      component: 'DatePicker',
+      componentProps: {
+        placeholder: '请选择出生日期',
+        format: 'YYYY-MM-DD',
+        valueFormat: 'YYYY-MM-DD',
+        style: { width: '100%' },
+      },
+      fieldName: 'birthDate',
+      label: '出生日期',
+      rules: z.string().min(1, { message: '请选择出生日期' }),
     },
   ];
 });

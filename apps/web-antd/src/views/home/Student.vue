@@ -11,7 +11,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { deleteStudentApi } from '#/api/student';
 
 import { getStudentListApi } from '../mock-api';
-import ExtraModal from './modal.vue';
+import ExtraModal from './StudentSubmit.vue';
 
 interface StudentRowType {
   stuId: number;
