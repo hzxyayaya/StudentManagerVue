@@ -8,7 +8,7 @@ import { confirm, useVbenModal } from '@vben/common-ui';
 import { Button, message } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { deleteStudentApi } from '#/api/student';
+import { deleteGradeApi } from '#/api/grade';
 
 import ExtraModal from './GradeSubmit.vue';
 import { getGradeListApi } from './mock-data';
@@ -127,7 +127,7 @@ const confirmDelete = (id: number) => {
   });
 };
 const deleteRow = (id: number) => {
-  deleteStudentApi(id).then(() => {
+  deleteGradeApi(id).then(() => {
     gridApi.reload();
     message.success('删除成功');
   });

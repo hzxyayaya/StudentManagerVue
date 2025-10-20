@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { CourseRowType } from '#/api/course';
+import type { AddGradeType, GradeRowType } from '#/api/grade';
 
 import { ref } from 'vue';
 
@@ -8,7 +8,7 @@ import { useVbenModal } from '@vben/common-ui';
 import { message } from 'ant-design-vue';
 
 import { useVbenForm } from '#/adapter/form';
-import { addCourseApi, updateCourseApi } from '#/api/course';
+import { addGradeApi, updateGradeApi } from '#/api/grade';
 
 const data = ref();
 
@@ -154,9 +154,9 @@ const [BaseForm, formApi] = useVbenForm({
 async function onSubmit(values: Record<string, any>) {
   if (data.value.type === 'add') {
     // 这里可以调用新增API，例如：
-    // await addCourseApi(values as addCourseParams);
+    // await addGradeApi(values as addGradeParams);
     // 然后关闭Modal并通知父组件刷新数据
-    await addCourseApi(values as CourseRowType);
+    await addGradeApi(values as AddGradeType);
     modalApi.close();
     modalApi.setData({ refresh: true });
     message.success('成绩新增成功');
@@ -166,7 +166,7 @@ async function onSubmit(values: Record<string, any>) {
       console.log('提交的数据:', values); // 调试用，查看数据
 
       // 提交到API
-      await updateCourseApi(values as CourseRowType);
+      await updateGradeApi(values as GradeRowType);
 
       message.success('成绩信息更新成功');
 

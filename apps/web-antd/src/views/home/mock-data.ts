@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import { ref } from 'vue';
 
 import { fetchCourseList, getCourseByName } from '#/api/course';
+import { fetchGradeList, getGradeByStuId } from '#/api/grade';
 
 // 课程模拟数据
 export const mockCourses = [
@@ -338,33 +337,21 @@ export async function getGradeListApi(params: {
   pageSize: number;
   stuId?: string;
 }) {
-  await new Promise((resolve) => setTimeout(resolve, 300)); // 模拟网络延迟
-
-  let filteredData = [...mockGrades];
-
   // 过滤学号
-  if (params.stuId) {
-    filteredData = filteredData.filter((item) =>
-      item.stuId.includes(params.stuId!),
-    );
-  }
-
-  // 过滤课程号
-  if (params.courseId) {
-    filteredData = filteredData.filter((item) =>
-      item.courseId.toLowerCase().includes(params.courseId!.toLowerCase()),
-    );
-  }
+  const gradeList = ref();
+  gradeList.value = await (params.stuId
+    ? getGradeByStuId(params.stuId)
+    : fetchGradeList());
 
   // 分页
   const start = (params.page - 1) * params.pageSize;
   const end = start + params.pageSize;
-  const pageData = filteredData.slice(start, end);
+  const pageData = gradeList.value.slice(start, end);
 
   return {
     page: params.page,
     pageSize: params.pageSize,
-    total: filteredData.length,
+    total: gradeList.value.length,
     items: pageData,
   };
 }

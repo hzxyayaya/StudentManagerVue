@@ -1,6 +1,6 @@
 import { requestClient } from '#/api/request';
 
-interface GradeRowType extends Record<string, any> {
+export interface GradeRowType extends Record<string, any> {
   id?: number;
   stuId: string;
   stuName: string;
@@ -9,6 +9,11 @@ interface GradeRowType extends Record<string, any> {
   score: number;
 }
 
+export interface AddGradeType extends Record<string, any> {
+  stuId: string;
+  courseId: string;
+  score: number;
+}
 export async function fetchGradeList() {
   return requestClient.get<GradeRowType[]>('/grade/getAll');
 }
@@ -21,6 +26,9 @@ export async function deleteGradeApi(id: number) {
   return requestClient.delete(`/grade/delete/${id}`);
 }
 
-export async function addGradeApi(data: GradeRowType) {
+export async function addGradeApi(data: AddGradeType) {
   return requestClient.post('/grade/add', data);
+}
+export async function getGradeByStuId(stuId: string) {
+  return requestClient.get<GradeRowType[]>(`/grade/getByStuId/${stuId}`);
 }

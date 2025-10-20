@@ -135,9 +135,12 @@ const [BaseForm, formApi] = useVbenForm({
       label: '电话',
     },
     {
-      component: 'Input',
+      component: 'DatePicker',
       componentProps: {
-        placeholder: '请输入出生日期',
+        placeholder: '请选择出生日期',
+        format: 'YYYY-MM-DD',
+        valueFormat: 'YYYY-MM-DD',
+        style: { width: '100%' },
       },
       fieldName: 'birthDate',
       label: '出生日期',

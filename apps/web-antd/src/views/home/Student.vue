@@ -57,7 +57,18 @@ const gridOptions: VxeGridProps<StudentRowType> = {
     { field: 'stuPwd', title: '密码', width: 100 },
     { field: 'gender', title: '性别', width: 50 },
     { field: 'phone', title: '学生电话' },
-    { field: 'birthDate', title: '出生日期' },
+    {
+      field: 'birthDate',
+      title: '出生日期',
+      formatter: ({ cellValue }) => {
+        if (!cellValue) return '';
+        // 如果是 ISO 格式，只取日期部分
+        if (cellValue.includes('T')) {
+          return cellValue.split('T')[0];
+        }
+        return cellValue;
+      },
+    },
     { field: 'major', title: '专业' },
     {
       cellRender: {

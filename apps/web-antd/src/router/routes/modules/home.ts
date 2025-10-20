@@ -12,18 +12,29 @@ const routes: RouteRecordRaw[] = [
     },
     name: 'Home',
     path: '/home',
-    redirect: '/home/index',
+    redirect: '/home/student',
     children: [
-      // 管理员和教师可以管理学生（完整CRUD）
+      // // 管理员和教师可以管理学生（完整CRUD）
+      // {
+      //   component: () => import('#/views/home/index.vue'),
+      //   meta: {
+      //     icon: 'mdi:home',
+      //     // 只有管理员和教师可以访问
+      //     title: $t('page.home.index'),
+      //   },
+      //   name: 'index',
+      //   path: '/home/index',
+      // },
       {
-        component: () => import('#/views/home/index.vue'),
+        component: () => import('#/views/home/Student.vue'),
         meta: {
-          icon: 'mdi:home',
-          // 只有管理员和教师可以访问
-          title: $t('page.home.index'),
+          icon: 'dashicons:admin-users',
+          // 只有学生角色可以访问
+          roles: [RoleEnum.STUDENT, RoleEnum.ADMIN],
+          title: '学生管理',
         },
-        name: 'index',
-        path: '/home/index',
+        name: 'StudentView',
+        path: '/home/student',
       },
       {
         component: () => import('#/views/home/Course.vue'),
@@ -48,17 +59,6 @@ const routes: RouteRecordRaw[] = [
         path: '/home/grade',
       },
       // 学生只能查看（只读）
-      {
-        component: () => import('#/views/home/Student.vue'),
-        meta: {
-          icon: 'dashicons:admin-users',
-          // 只有学生角色可以访问
-          roles: [RoleEnum.STUDENT, RoleEnum.ADMIN],
-          title: '学生管理',
-        },
-        name: 'StudentView',
-        path: '/home/student',
-      },
     ],
   },
   {
