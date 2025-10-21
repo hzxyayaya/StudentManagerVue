@@ -5,27 +5,27 @@ export enum RoleEnum {
   /**
    * 管理员
    */
-  ADMIN = 'admin',
+  ADMIN = 'Admin',
 
   /**
    * 访客
    */
-  GUEST = 'guest',
+  GUEST = 'Guest',
 
   /**
    * 学生
    */
-  STUDENT = 'student',
+  STUDENT = 'Student',
 
   /**
    * 超级管理员
    */
-  SUPER_ADMIN = 'super_admin',
+  SUPER_ADMIN = 'Super Admin',
 
   /**
    * 教师
    */
-  TEACHER = 'teacher',
+  TEACHER = 'Teacher',
 }
 
 /**

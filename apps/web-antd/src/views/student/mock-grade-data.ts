@@ -1,3 +1,7 @@
+import { useUserStore } from '@vben/stores';
+
+import { getGradeList } from '#/api/student';
+
 // 我的成绩模拟数据
 export const myGradesData = [
   {
@@ -106,15 +110,15 @@ export const myGradesData = [
     score: 88,
   },
 ];
-
+const userInfo = useUserStore().userInfo;
 // 模拟获取我的成绩API
 export async function getMyGradesApi(params: {
   page: number;
   pageSize: number;
 }) {
-  await new Promise((resolve) => setTimeout(resolve, 300)); // 模拟网络延迟
-
-  const filteredData = [...myGradesData];
+  const id = Number(userInfo?.userId ?? 0);
+  const safeId = Number.isFinite(id) ? id : 0;
+  const filteredData = await getGradeList(safeId);
 
   // 分页
   const start = (params.page - 1) * params.pageSize;

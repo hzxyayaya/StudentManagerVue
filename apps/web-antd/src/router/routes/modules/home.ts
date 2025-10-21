@@ -30,7 +30,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'dashicons:admin-users',
           // 只有学生角色可以访问
-          roles: [RoleEnum.STUDENT, RoleEnum.ADMIN],
+          roles: [RoleEnum.ADMIN],
           title: '学生管理',
         },
         name: 'StudentView',
@@ -41,7 +41,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:book-open-page-variant',
           // 只有教师和管理员可以访问
-          roles: [RoleEnum.TEACHER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN],
+          roles: [RoleEnum.TEACHER, RoleEnum.SUPER_ADMIN],
           title: '课程管理',
         },
         name: 'CourseManage',

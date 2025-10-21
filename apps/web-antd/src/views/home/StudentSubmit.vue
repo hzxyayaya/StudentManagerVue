@@ -117,7 +117,7 @@ const [BaseForm, formApi] = useVbenForm({
     {
       component: 'Select',
       componentProps: {
-        placeholder: '请输入性别',
+        placeholder: '请选择性别',
         options: [
           { label: '男', value: '男' },
           { label: '女', value: '女' },

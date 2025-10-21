@@ -1,17 +1,43 @@
 <script lang="ts" setup>
 import type { CourseRowType } from '#/api/course';
 
-import { ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
 import { useVbenForm } from '#/adapter/form';
-import { addCourseApi, updateCourseApi } from '#/api/course';
+import { addCourseApi, fetchCourseList, updateCourseApi } from '#/api/course';
 
 const data = ref();
+const allCourseOptions = ref<Array<{ label: string; value: string }>>([]);
 
+const courseOptions = computed(() => {
+  if (data.value?.type === 'edit' && data.value?.content?.courseId) {
+    const currentCourseId = String(data.value.content.courseId);
+    return allCourseOptions.value.filter(
+      (option) => option.value !== currentCourseId,
+    );
+  }
+  return allCourseOptions.value;
+});
+
+async function fetchCourseOptions() {
+  try {
+    const courses = await fetchCourseList(); // 获取所有课程（返回 Course[]）
+    allCourseOptions.value = courses.map((course) => ({
+      label: course.courseName,
+      value: String(course.courseId),
+    }));
+  } catch (error) {
+    console.error('获取课程列表失败:', error);
+    message.error('获取课程列表失败');
+  }
+}
+onMounted(() => {
+  fetchCourseOptions();
+});
 const [Modal, modalApi] = useVbenModal({
   draggable: true,
   cancelText: '重置',
@@ -109,10 +135,15 @@ const [BaseForm, formApi] = useVbenForm({
     },
     {
       // 组件需要在 #/adapter.ts内注册，并加上类型
-      component: 'Input',
+      component: 'Select',
       // 对应组件的参数
       componentProps: {
         placeholder: '请输入先修课程Id',
+        options: courseOptions,
+        onChange: (value: string) => {
+          // 根据选择的先修课程Id自动填充课程号
+          formApi.setFieldValue('preCourseId', value);
+        },
       },
       // 字段名
       fieldName: 'preCourseId',
@@ -169,7 +200,7 @@ async function onSubmit(values: Record<string, any>) {
 }
 </script>
 <template>
-  <Modal title="编辑学生信息">
+  <Modal title="编辑课程信息">
     <BaseForm class="col-center" />
   </Modal>
 </template>

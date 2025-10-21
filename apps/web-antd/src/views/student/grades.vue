@@ -25,7 +25,7 @@ const gridOptions: VxeGridProps<MyGradeRowType> = {
     { title: '序号', type: 'seq', width: 80 },
     { field: 'courseId', title: '课程编号' },
     { field: 'courseName', title: '课程名称' },
-    { field: 'credits', title: '学分' },
+    { field: 'credit', title: '学分' },
     {
       field: 'score',
       title: '成绩',

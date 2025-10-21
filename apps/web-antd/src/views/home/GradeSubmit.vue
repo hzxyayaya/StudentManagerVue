@@ -1,17 +1,50 @@
 <script lang="ts" setup>
 import type { AddGradeType, GradeRowType } from '#/api/grade';
 
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
 import { message } from 'ant-design-vue';
 
 import { useVbenForm } from '#/adapter/form';
+import { fetchCourseList } from '#/api/course';
 import { addGradeApi, updateGradeApi } from '#/api/grade';
+import { getStudentList } from '#/api/student';
 
 const data = ref();
+const studentOptions = ref<Array<{ label: string; value: string }>>([]);
+const courseOptions = ref<Array<{ label: string; value: string }>>([]);
 
+// 获取学生列表作为下拉选项
+async function fetchStudentOptions() {
+  try {
+    const students = await getStudentList(); // 获取所有学生（返回 Student[]）
+    studentOptions.value = students.map((student) => ({
+      label: student.stuName,
+      value: String(student.stuId),
+    }));
+  } catch (error) {
+    console.error('获取学生列表失败:', error);
+    message.error('获取学生列表失败');
+  }
+}
+async function fetchCourseOptions() {
+  try {
+    const courses = await fetchCourseList(); // 获取所有课程（返回 Course[]）
+    courseOptions.value = courses.map((course) => ({
+      label: course.courseName,
+      value: String(course.courseId),
+    }));
+  } catch (error) {
+    console.error('获取课程列表失败:', error);
+    message.error('获取课程列表失败');
+  }
+}
+onMounted(() => {
+  fetchStudentOptions();
+  fetchCourseOptions();
+});
 const [Modal, modalApi] = useVbenModal({
   draggable: true,
   cancelText: '重置',
@@ -90,6 +123,7 @@ const [BaseForm, formApi] = useVbenForm({
       // 对应组件的参数
       componentProps: {
         placeholder: '请输入学号',
+        readonly: true,
       },
       // 字段名
       fieldName: 'stuId',
@@ -98,10 +132,15 @@ const [BaseForm, formApi] = useVbenForm({
     },
     {
       // 组件需要在 #/adapter.ts内注册，并加上类型
-      component: 'Input',
+      component: 'Select',
       // 对应组件的参数
       componentProps: {
-        placeholder: '请输入学生姓名',
+        placeholder: '请选择学生姓名',
+        options: studentOptions,
+        onChange: (value: string) => {
+          // 根据选择的学生姓名自动填充学号
+          formApi.setFieldValue('stuId', value);
+        },
       },
       // 字段名
       fieldName: 'stuName',
@@ -114,6 +153,7 @@ const [BaseForm, formApi] = useVbenForm({
       // 对应组件的参数
       componentProps: {
         placeholder: '请输入课程号',
+        readonly: true,
       },
       // 字段名
       fieldName: 'courseId',
@@ -122,10 +162,15 @@ const [BaseForm, formApi] = useVbenForm({
     },
     {
       // 组件需要在 #/adapter.ts内注册，并加上类型
-      component: 'Input',
+      component: 'Select',
       // 对应组件的参数
       componentProps: {
-        placeholder: '请输入课程名称',
+        placeholder: '请选择课程名称',
+        options: courseOptions,
+        onChange: (value: string) => {
+          // 根据选择的课程名称自动填充课程号
+          formApi.setFieldValue('courseId', value);
+        },
       },
       // 字段名
       fieldName: 'courseName',
@@ -183,7 +228,7 @@ async function onSubmit(values: Record<string, any>) {
 }
 </script>
 <template>
-  <Modal title="编辑学生信息">
+  <Modal title="编辑成绩信息">
     <BaseForm class="col-center" />
   </Modal>
 </template>

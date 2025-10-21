@@ -43,6 +43,14 @@ export async function getStudentByName(name: string) {
   });
 }
 
+export async function getStudentById(id: number) {
+  return requestClient.get<Student>(`/student/get/${id}`);
+}
+
 export async function registerStudent(data: registerStudentParams) {
   return requestClient.post('/student/register', data);
+}
+
+export async function getGradeList(id: number) {
+  return requestClient.get(`/student/getGradeById/${id}`);
 }

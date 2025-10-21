@@ -17,7 +17,26 @@ import {
   logoutApi,
   registerApi,
 } from '#/api';
+import { RoleEnum } from '#/enums/roleEnum';
 import { $t } from '#/locales';
+
+/**
+ * 根据用户角色获取其主页路径
+ * @param roles - 用户角色列表
+ * @returns 首页路径
+ */
+function getHomePathByRole(roles: RoleEnum[]): string {
+  // 如果是管理员或超级管理员，重定向到学生管理页面
+  if (roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.SUPER_ADMIN)) {
+    return '/home/student';
+  }
+  // 如果是学生，重定向到个人信息页面
+  if (roles.includes(RoleEnum.STUDENT)) {
+    return '/student/profile';
+  }
+  // 默认或其他角色，可以跳转到仪表盘或根目录
+  return '/';
+}
 
 export const useAuthStore = defineStore('auth', () => {
   const accessStore = useAccessStore();
@@ -136,6 +155,12 @@ export const useAuthStore = defineStore('auth', () => {
   function $reset() {
     loginLoading.value = false;
   }
+
+  // // 根据角色计算重定向路径
+  // const homePath = getHomePathByRole(userStore.userInfo?.roles as RoleEnum[]);
+
+  // // 使用计算出的路径进行重定向
+  // router.push(homePath);
 
   return {
     $reset,
