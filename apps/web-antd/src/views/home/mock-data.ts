@@ -2,6 +2,7 @@ import { ref } from 'vue';
 
 import { fetchCourseList, getCourseByName } from '#/api/course';
 import { fetchGradeList, getGradeByStuId } from '#/api/grade';
+import { getLogList } from '#/api/log';
 
 // 课程模拟数据
 export const mockCourses = [
@@ -352,6 +353,26 @@ export async function getGradeListApi(params: {
     page: params.page,
     pageSize: params.pageSize,
     total: gradeList.value.length,
+    items: pageData,
+  };
+}
+export async function getLogListApi(params: {
+  page: number;
+  pageSize: number;
+}) {
+  // 直接调用真实的获取日志列表API
+  const logList = ref();
+  logList.value = await getLogList();
+
+  // 分页
+  const start = (params.page - 1) * params.pageSize;
+  const end = start + params.pageSize;
+  const pageData = logList.value.slice(start, end);
+
+  return {
+    page: params.page,
+    pageSize: params.pageSize,
+    total: logList.value.length,
     items: pageData,
   };
 }
