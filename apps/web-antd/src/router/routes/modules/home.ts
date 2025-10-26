@@ -41,7 +41,12 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:book-open-page-variant',
           // 只有教师和管理员可以访问
-          roles: [RoleEnum.TEACHER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN],
+          roles: [
+            RoleEnum.TEACHER,
+            RoleEnum.STUDENT,
+            RoleEnum.ADMIN,
+            RoleEnum.SUPER_ADMIN,
+          ],
           title: '课程管理',
         },
         name: 'CourseManage',
@@ -52,7 +57,12 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:chart-bar',
           // 只有教师和管理员可以访问
-          roles: [RoleEnum.TEACHER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN],
+          roles: [
+            RoleEnum.TEACHER,
+            RoleEnum.STUDENT,
+            RoleEnum.ADMIN,
+            RoleEnum.SUPER_ADMIN,
+          ],
           title: '成绩管理',
         },
         name: 'GradeManage',
@@ -63,7 +73,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:history',
           // 只有超级管理员可以访问
-          roles: [RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN],
+          roles: [RoleEnum.ADMIN, RoleEnum.STUDENT, RoleEnum.SUPER_ADMIN],
           title: '系统日志',
         },
         name: 'SystemLog',
@@ -87,7 +97,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/student/profile.vue'),
         meta: {
           icon: 'mdi:account-circle',
-          roles: [RoleEnum.STUDENT],
+          roles: [RoleEnum.ADMIN, RoleEnum.STUDENT],
           title: '个人信息',
         },
         name: 'StudentProfile',
@@ -98,7 +108,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/student/grades.vue'),
         meta: {
           icon: 'mdi:chart-line',
-          roles: [RoleEnum.STUDENT],
+          roles: [RoleEnum.ADMIN, RoleEnum.STUDENT],
           title: '我的成绩',
         },
         name: 'StudentGrades',
